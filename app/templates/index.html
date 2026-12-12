@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStudyAI</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div id="auth" class="auth hidden">
+ <div class="auth-card"><h1>SmartStudyAI</h1><p>Your AI study companion</p>
+ <input id="email" type="email" placeholder="Email address"><input id="password" type="password" placeholder="Password (min 8 characters)">
+ <div class="row"><button onclick="authAction('login')">Sign in</button><button class="secondary" onclick="authAction('register')">Create account</button></div><p id="authError" class="error"></p>
+ </div>
+</div>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="brand">✦ SmartStudyAI</div>
+  <button class="newchat" onclick="newChat()">＋ New chat</button>
+  <div class="side-label">Your conversations</div><div id="chatList" class="chat-list"></div>
+  <div class="side-bottom"><button onclick="showTool('notes')">✎ Study notes</button><button onclick="showTool('quiz')">▤ Quiz generator</button><button onclick="showTool('pdf')">▧ Ask a PDF</button><button onclick="showTool('diagram')">◇ Diagrams</button><button onclick="billing()">Upgrade plan</button><button onclick="logout()">Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header><button class="mobile-menu" onclick="document.body.classList.toggle('show-sidebar')">☰</button><span>SmartStudyAI Assistant</span><button class="theme" onclick="document.body.classList.toggle('light')">◐</button></header>
+  <section id="welcome" class="welcome"><div class="spark">✦</div><h1>What can I help you learn?</h1><p>Ask questions, explore ideas, and create study materials.</p>
+   <div class="suggestions"><button onclick="fillPrompt('Explain machine learning with examples')">Explain a concept</button><button onclick="showTool('notes')">Create study notes</button><button onclick="showTool('quiz')">Generate a quiz</button><button onclick="showTool('pdf')">Ask my PDF</button></div>
+  </section>
+  <section id="messages" class="messages"></section>
+  <div id="toolPanel" class="tool-panel hidden"></div>
+  <div class="composer-wrap"><div class="attach-row"><label class="attach">＋ Image<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="imageSelected()"></label><button class="attach" onclick="voiceInput()">🎙 Voice</button><span id="fileLabel"></span></div>
+   <div class="composer"><textarea id="prompt" rows="1" placeholder="Message SmartStudyAI..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea><button id="send" onclick="sendMessage()">↑</button></div><div class="disclaimer">AI can make mistakes. Check important information.</div>
+  </div>
+ </main>
+</div>
+<script src="/static/app.js"></script></body></html>
